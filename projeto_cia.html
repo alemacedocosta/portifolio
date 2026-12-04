@@ -11,14 +11,34 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
     </script>
-    
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="mystyle.css">
-    <script src="https://unpkg.com/scrollreveal"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        .proj-cia .hero-phrase { visibility: visible !important; opacity: 1 !important; transform: none !important; }
+        .proj-cia .container-full:not(.intro-activities) { display: block; visibility: visible; }
+        .proj-cia .container-full.intro-activities { visibility: visible; }
+        .proj-cia .fotoprojetos { margin: 0 0 24px; }
+        .proj-cia .fotoprojetos img { width: 100%; max-height: none; border-radius: 0; }
+        .proj-cia .cia-list { text-align: left; }
+        .cia-insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 0 0 36px; border-top: 1px solid #E4DED6; }
+        .cia-insight { padding: 20px 0 18px; border-bottom: 1px solid #E4DED6; }
+        .cia-insight h3 { font-family: "Montserrat", sans-serif; font-size: 13px; font-weight: 700; line-height: 1.4; color: #111111; margin: 0 0 6px; text-align: left; }
+        .cia-insight p { font-family: "Montserrat", sans-serif; font-size: 12px; line-height: 1.65; color: #5A554F; margin: 0; text-align: left; }
+        @media (max-width: 700px) { .cia-insights { grid-template-columns: 1fr; gap: 0; } }
+        .proj-cia .cia-list li { text-align: left; }
+        .proj-cia .cia-persona { font-family: var(--font-serif); font-size: 26px; line-height: 1.15; font-weight: 400; color: #111; margin: 36px 0 6px; }
+        .proj-cia .cia-sub { font-family: var(--font-serif); font-size: 22px; line-height: 1.2; font-weight: 400; color: #111; margin: 32px 0 8px; }
+        .proj-cia .proj-quote { font-family: var(--font-serif); font-size: clamp(22px, 2.6vw, 32px); line-height: 1.3; margin: 34px 0; }
+        .proj-cia .proj-quote small { display: block; font-family: "Montserrat", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #777; margin-top: 12px; }
+        .proj-cia .cia-list { margin: 0 0 20px 20px; padding: 0; }
+        .proj-cia .cia-list li { font-family: "Montserrat", sans-serif; font-size: 14px; line-height: 1.7; color: #3B3733; margin-bottom: 8px; }
+        .proj-cia .cia-list li strong { color: #111; }
+    </style>
 </head>
 
-<body class="proj-page">
+<body class="proj-page proj-cia">
 
     <script>
         function trocarSVGMenu() {
@@ -32,7 +52,7 @@
                 }
             }
         }
-    </script><!-- When the user click in the button hamburguer, change the SVG button -->
+    </script>
 
     <!-- Loading -->
     <div class="container-loading">
@@ -62,19 +82,19 @@
         <section id="Herosection">
             <div id="hero" class="div-heroprojetos" style="background-image: url(assets/thumb_site_cia.jpg)">
                 <h1 class="hero-phrase">Website Cia da Consulta</h1>
-                <p class="hero-lead">Um site para tornar a experiência de consulta <span class="proj-hl">mais simples e próxima</span>.</p>
-                <div class="hero-tags"><span>Coordenação</span><span>Branding</span><span>Key visual</span></div>
+                <p class="hero-lead">Um site para aproximar o cuidado — e simplificar a jornada de quem só quer resolver a saúde sem falar a língua da medicina.</p>
+                <div class="hero-tags"><span>Pesquisa qualitativa</span><span>Arquitetura da informação</span><span>UX/UI</span><span>Design system</span><span>Testes de usabilidade</span></div>
                 <div>[ Role a página para ver mais ]</div>
                 <div class="seta-animada">
-                    <a href="#Aboutsection"><img src="assets/anima-seta.svg"></a>
+                    <a href="#Aboutsection"><img src="assets/anima-seta.svg" alt="Role para ver mais"></a>
                 </div>
             </div>
         <div class="proj-ficha">
             <div class="proj-ficha__inner">
                 <div><span class="proj-ficha__label">Ano</span><span class="proj-ficha__value">2018</span></div>
                 <div><span class="proj-ficha__label">Empresa</span><span class="proj-ficha__value">Cia da Consulta</span></div>
-                <div><span class="proj-ficha__label">Papel</span><span class="proj-ficha__value">Web designer</span></div>
-                <div><span class="proj-ficha__label">Entregáveis</span><span class="proj-ficha__value">Site, protótipo e testes de usabilidade</span></div>
+                <div><span class="proj-ficha__label">Papel</span><span class="proj-ficha__value">Web designer/UX</span></div>
+                <div><span class="proj-ficha__label">Entregáveis</span><span class="proj-ficha__value">Site, protótipo, style guide, icon set e testes</span></div>
             </div>
         </div>
         </section>
@@ -82,69 +102,272 @@
 
     <main>
 
-        <!-- Intro -->
-        
-
-        <!-- Corpo do projeto 1 -->
+        <!-- 01 Contexto -->
         <section id="Aboutsection">
             <div class="container-titulo">
                 <div class="proj-kicker"><span class="num">01</span><span class="ln"></span><span class="label">Contexto</span></div>
-
                 <h2>O Desafio</h2>
-                <div class="container-full">
-                    <p>Texto Intro</p>
-                </div>
-                <div class="container-full intro-activities">
-                    <span class="intro-activities__label">O que eu fiz</span>
-                    <ul class="sectors__list">
-                        <li><svg class="stat__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M7 17L17 7M9 7h8v8" />
-                            </svg>Web design do site</li>
-                        <li><svg class="stat__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M7 17L17 7M9 7h8v8" />
-                            </svg>Protótipo navegável</li>
-                        <li><svg class="stat__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M7 17L17 7M9 7h8v8" />
-                            </svg>Testes de usabilidade</li>
-                    </ul>
-                </div>
-
             </div>
 
-            <div class="container-full">
-                <p>Texto imagem 1</p>
+            <div class="container-full proj-step">
+                <p class="proj-lead">A Cia da Consulta é uma rede de clínicas com mais de 30 especialidades e 2.000 tipos de exames. O site existia, mas não dava conta da jornada real: as pessoas não sabiam qual especialidade escolher, o preço era uma dúvida e o telefone acabava sendo o único caminho.</p>
+                <p><strong>Como transformar uma oferta ampla e complexa em uma jornada digital simples, acolhedora e confiável — sem perder a proximidade do atendimento?</strong></p>
+                <p>O projeto uniu pesquisa com pacientes e atendimento, arquitetura da informação, protótipo navegável, testes de usabilidade e um design system para desktop e mobile.</p>
             </div>
 
-            <div class="container-full">
-                <p>Texto imagem 2</p>
+            <div class="container-full proj-step">
+                <h4>Objetivos</h4>
+            </div>
+            <ol class="fronts">
+                <li class="front">
+                    <span class="front__num">Negócio</span>
+                    <h3 class="front__title">Levar o agendamento para o site</h3>
+                    <p class="front__text">Reduzir a dependência do telefone e transformar intenção em agendamento dentro da própria experiência.</p>
+                </li>
+                <li class="front">
+                    <span class="front__num">Usuário</span>
+                    <h3 class="front__title">Entender antes de decidir</h3>
+                    <p class="front__text">Encontrar a especialidade, o exame e a unidade certa sem precisar entender de saúde ou ligar para perguntar.</p>
+                </li>
+                <li class="front">
+                    <span class="front__num">Design</span>
+                    <h3 class="front__title">Um sistema, não páginas soltas</h3>
+                    <p class="front__text">Criar uma linguagem visual e um conjunto de componentes que funcionassem no desktop e no celular.</p>
+                </li>
+            </ol>
+
+            <div class="container-full intro-activities">
+                <span class="intro-activities__label">O que eu fiz</span>
+                <ul class="sectors__list">
+                    <li><svg class="stat__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>Pesquisa com pacientes e atendimento</li>
+                    <li><svg class="stat__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>Arquitetura da informação e fluxos</li>
+                    <li><svg class="stat__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>Protótipo navegável e testes</li>
+                    <li><svg class="stat__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>UX/UI, style guide e icon set</li>
+                </ul>
             </div>
 
-            <div class="container-full">
-                <p>Texto imagem 3</p>
+            <div class="container-full proj-step">
+                <h4>Métricas de sucesso</h4>
+                <ul class="cia-list">
+                    <li><strong>Tempo para encontrar</strong> — chegar ao exame ou especialidade certa sem passar pelo telefone.</li>
+                    <li><strong>Agendamento concluído</strong> — concluir unidade, data e horário dentro do próprio site.</li>
+                    <li><strong>Dúvidas de especialidade</strong> — reduzir a parada “não sei qual escolher” na entrada da jornada.</li>
+                    <li><strong>Contatos por telefone</strong> — diminuir ligações que existiam apenas para buscar informação.</li>
+                </ul>
+                <p><strong>Meu papel:</strong> pesquisa, arquitetura da informação, UX/UI, design system e testes de usabilidade, em parceria com produto, conteúdo, desenvolvimento e atendimento das unidades.</p>
             </div>
 
-            <div class="container-full">
-                <p>Texto imagem 4</p>
-            </div>
-        </section>
-
-        <!-- Corpo do projeto 2 -->
-        <section id="Aboutsection">
-            <div class="container-titulo"></div>
-        </section>
-
-        <!-- Corpo do projeto 3 -->
-        <section id="Aboutsection">
+            <!-- 02 Pesquisa -->
             <div class="container-titulo">
-                <div class="proj-kicker"><span class="num">02</span><span class="ln"></span><span class="label">Aprendizados</span></div>
-
-                <h2>Aprendizados</h2>
+                <div class="proj-kicker"><span class="num">02</span><span class="ln"></span><span class="label">Pesquisa</span></div>
+                <h2>O que as pessoas realmente queriam saber</h2>
             </div>
-        </section>
 
-        <!-- Corpo do projeto 4 -->
-        <section id="Aboutsection">
-            <div class="container-titulo"></div>
+            <div class="container-full proj-step">
+                <p>Combinei desk research, benchmarking e conversas com quem atendia nas unidades. O objetivo não era validar uma solução pronta, mas entender as perguntas que antecedem o agendamento.</p>
+            </div>
+
+            <ol class="fronts">
+                <li class="front"><span class="front__num">01</span><h3 class="front__title">Desk research</h3><p class="front__text">Análise do site atual, dúvidas recorrentes e vocabulário do atendimento.</p></li>
+                <li class="front"><span class="front__num">02</span><h3 class="front__title">Benchmarking</h3><p class="front__text">Comparação de jornadas de clínicas e planos de saúde.</p></li>
+                <li class="front"><span class="front__num">03</span><h3 class="front__title">Entrevistas</h3><p class="front__text">Conversas com pacientes e pessoas da recepção das unidades.</p></li>
+            </ol>
+
+            <div class="container-full proj-step">
+                <h4>Insights</h4>
+            </div>
+            <div class="cia-insights">
+                <div class="cia-insight"><h3>“Qual especialidade eu preciso?”</h3><p>As pessoas sabem o sintoma, não o nome médico. O site precisava orientar antes de listar.</p></div>
+                <div class="cia-insight"><h3>Preço faz parte da decisão</h3><p>Exames e consultas eram comparados pelo valor. Esconder o preço aumentava o telefonema.</p></div>
+                <div class="cia-insight"><h3>WhatsApp é o canal real</h3><p>O telefone não era concorrência do site: era a rede de segurança para quem tinha dúvida.</p></div>
+                <div class="cia-insight"><h3>Unidade e horário decidem</h3><p>Endereço e disponibilidade pesavam mais que a especialidade na hora de escolher.</p></div>
+            </div>
+
+            <div class="container-full proj-step">
+                <div class="proj-quote">“Quando eu entendo o que a pessoa está tentando resolver, a interface deixa de ser uma lista de serviços e vira um caminho.”<small>Direção de pesquisa do projeto</small></div>
+            </div>
+
+            <!-- 03 Personas -->
+            <div class="container-titulo">
+                <div class="proj-kicker"><span class="num">03</span><span class="ln"></span><span class="label">Personas e jornada</span></div>
+                <h2>Duas formas de chegar até a Cia</h2>
+            </div>
+
+            <div class="container-full proj-step">
+                <h3 class="cia-persona">Marina, 32 — paciente nova, quer resolver rápido</h3>
+                <p>Analista, acostumada a resolver tudo pelo celular. Descobriu a Cia pela busca e não sabe qual especialidade procurar.</p>
+                <ul class="cia-list">
+                    <li><strong>Objetivo:</strong> encontrar o exame e agendar sem ligar.</li>
+                    <li><strong>Medo:</strong> escolher errado e perder a viagem.</li>
+                    <li><strong>Sucesso:</strong> resolver em poucos minutos, com preço e endereço claros.</li>
+                </ul>
+
+                <h3 class="cia-persona">Antônio, 64 — paciente recorrente, prefere falar com alguém</h3>
+                <p>Faz acompanhamento na Cia há anos. Usa o celular com dificuldade e valoriza o contato humano.</p>
+                <ul class="cia-list">
+                    <li><strong>Objetivo:</strong> falar com a unidade e chegar no lugar certo.</li>
+                    <li><strong>Dificuldade:</strong> letras pequenas, muitos passos, formulários longos.</li>
+                    <li><strong>Sucesso:</strong> telefone visível e endereço fácil de encontrar.</li>
+                </ul>
+            </div>
+
+            <div class="container-full proj-step">
+                <h3 class="cia-sub">Jornada do paciente</h3>
+                <ol class="cia-list">
+                    <li><strong>Descoberta — curiosa:</strong> busca no Google por sintoma, exame ou especialidade. Oportunidade: conteúdo e SEO por necessidade, não só por nome médico.</li>
+                    <li><strong>Busca — perdida:</strong> não sabe qual especialidade escolher nem quanto vai custar. Oportunidade: orientação por sintoma, busca e preço visível.</li>
+                    <li><strong>Decisão — ansiosa:</strong> compara unidade, horário e distância. Oportunidade: unidade e disponibilidade no mesmo lugar.</li>
+                    <li><strong>Agendamento — aliviada:</strong> quer concluir sem formulário longo ou ligação. Oportunidade: fluxo curto, com WhatsApp como apoio.</li>
+                    <li><strong>Pós-consulta — satisfeita:</strong> precisa de retorno, exames e confirmação. Oportunidade: histórico e próximos passos claros.</li>
+                </ol>
+            </div>
+
+            <!-- 04 Arquitetura -->
+            <div class="container-titulo">
+                <div class="proj-kicker"><span class="num">04</span><span class="ln"></span><span class="label">Arquitetura e fluxos</span></div>
+                <h2>Uma casa para cada intenção</h2>
+            </div>
+
+            <div class="container-full proj-step">
+                <p>A oferta era grande demais para um menu único. Organizei o site por <strong>intenção</strong> — consultas, exames, cirurgias, check-ups e unidades — e deixei o agendamento e o telefone sempre a um clique.</p>
+                <p><strong>Home</strong> → Consultas (especialidades, clínicas e agendamento) · Exames (tipos, preparo, preço e unidades) · Cirurgias e check-ups · Unidades (endereço, mapa e telefone) · Quem somos · Blog · Contato · Agende já (atalho em todas as páginas).</p>
+            </div>
+
+            <ol class="fronts">
+                <li class="front"><span class="front__num">01</span><h3 class="front__title">Encontrar um exame</h3><p class="front__text">Home → Exames → Busca → Preço → Ligar/agendar.</p></li>
+                <li class="front"><span class="front__num">02</span><h3 class="front__title">Agendar uma consulta</h3><p class="front__text">Home → Consultas → Especialidade → Unidade → Data → Confirmação.</p></li>
+                <li class="front"><span class="front__num">03</span><h3 class="front__title">Chegar à unidade</h3><p class="front__text">Home → Unidades → Unidade → Mapa → Telefone.</p></li>
+            </ol>
+
+            <div class="container-full proj-step">
+                <p><strong>Decisão de arquitetura:</strong> o menu deixou de ser um índice de serviços e passou a refletir a pergunta que a pessoa chega fazendo: “quero consultar”, “quero fazer um exame” ou “quero saber onde ir”.</p>
+            </div>
+
+            <!-- 05 Protótipo e testes -->
+            <div class="container-titulo">
+                <div class="proj-kicker"><span class="num">05</span><span class="ln"></span><span class="label">Protótipo e testes</span></div>
+                <h2>Desenhar, testar, cortar</h2>
+            </div>
+
+            <div class="container-full proj-step">
+                <p>O protótipo nasceu de wireframes de baixa fidelidade e foi refinado em rodadas de teste com pessoas próximas ao perfil do paciente. O objetivo era observar onde a jornada travava — não defender a tela.</p>
+            </div>
+
+            <ol class="fronts">
+                <li class="front"><span class="front__num">01</span><h3 class="front__title">Wireframes</h3><p class="front__text">Estrutura das páginas, hierarquia da informação e primeiros fluxos de agendamento.</p></li>
+                <li class="front"><span class="front__num">02</span><h3 class="front__title">Protótipo navegável</h3><p class="front__text">Fluxo completo no desktop e no celular, com busca, seleção e confirmação.</p></li>
+                <li class="front"><span class="front__num">03</span><h3 class="front__title">Testes moderados</h3><p class="front__text">Tarefas de encontrar exame, agendar consulta e localizar uma unidade.</p></li>
+            </ol>
+
+            <div class="container-full proj-step">
+                <h4>Achados e mudanças</h4>
+                <ul class="cia-list">
+                    <li><strong>O nome da especialidade não era o ponto de partida.</strong> As pessoas procuravam por sintoma ou exame, não por “dermatologia”. Mudança: busca e orientação por necessidade antes da lista médica.</li>
+                    <li><strong>Preço escondido virava telefonema.</strong> A dúvida sobre valor interrompia a decisão. Mudança: valores e formas de contato visíveis na listagem de exames.</li>
+                    <li><strong>No celular, o telefone precisava estar à mão.</strong> O caminho de volta para o atendimento humano era difícil. Mudança: telefone e WhatsApp como apoio constante, sem competir com o agendamento.</li>
+                </ul>
+            </div>
+
+            <section class="proto" aria-label="Telas do protótipo do site Cia da Consulta">
+                <div class="proto__slider">
+                    <div class="proto__viewport">
+                        <div class="proto__track">
+                            <figure class="proto__slide">
+                                <img src="assets/projetos/cia/img-slider-01.jpg" alt="Home, menu e cirurgias do site Cia da Consulta em três celulares." />
+                                <figcaption>Home, menu e cirurgias — navegação e especialidades.</figcaption>
+                            </figure>
+                            <figure class="proto__slide">
+                                <img src="assets/projetos/cia/img-slider-02.jpg" alt="Endereços, agendamento e etapa 1 do agendamento em três celulares." />
+                                <figcaption>Endereços, agendamento e etapa 1 — escolha da unidade.</figcaption>
+                            </figure>
+                            <figure class="proto__slide">
+                                <img src="assets/projetos/cia/img-slider-03.jpg" alt="Etapas 2 e 3 do agendamento, com data, horário e CPF." />
+                                <figcaption>Etapas 2 e 3 — data, horário e CPF.</figcaption>
+                            </figure>
+                            <figure class="proto__slide">
+                                <img src="assets/projetos/cia/img-slider-04.jpg" alt="Home, cadastro e exames do site Cia da Consulta em três celulares." />
+                                <figcaption>Home, cadastro e exames — continuidade da jornada.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <button type="button" class="proto__arrow proto__arrow--prev" aria-label="Tela anterior">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                    </button>
+                    <button type="button" class="proto__arrow proto__arrow--next" aria-label="Próxima tela">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                    <div class="proto__dots how__dots" role="tablist" aria-label="Telas do protótipo">
+                        <button type="button" class="is-active" aria-label="Tela 1" aria-pressed="true"></button>
+                        <button type="button" aria-label="Tela 2" aria-pressed="false"></button>
+                        <button type="button" aria-label="Tela 3" aria-pressed="false"></button>
+                        <button type="button" aria-label="Tela 4" aria-pressed="false"></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 06 Design system -->
+            <div class="container-titulo">
+                <div class="proj-kicker"><span class="num">06</span><span class="ln"></span><span class="label">Design system</span></div>
+                <h2>Uma linguagem para todas as telas</h2>
+            </div>
+
+            <div class="container-full proj-step">
+                <p>O site não podia parecer um conjunto de páginas feitas em momentos diferentes. Criei um style guide com botões, campos, cards, date picker e um icon set próprio — a mesma base para desktop e mobile.</p>
+            </div>
+
+            <div class="fotoprojetos">
+                <img src="assets/projetos/cia/1cbd6581553149.5d02a94916ac0.jpg" alt="Composição visual do projeto Cia: telas em camadas sobre fundo verde, com o menu roxo, as telas verdes e a base amarela.">
+            </div>
+            <div class="fotoprojetos">
+                <img src="assets/projetos/cia/img_iconset_cia.jpg" alt="Icon set da Cia com 24 ícones vetoriais de especialidades e jornadas.">
+            </div>
+
+            <div class="fotoprojetos">
+                <img src="assets/projetos/cia/img_ds_componentes.jpg" alt="Board de componentes do design system da Cia: header, busca, cards, formulário, feedback, modal, accordion, estados e footer.">
+            </div>
+
+            <div class="container-full proj-step">
+                <p><strong>Acessibilidade:</strong> hierarquia tipográfica e contraste para telas ao ar livre e para o público 60+; botões e campos com área de toque confortável; foco, seleção, erro e confirmação desenhados como parte do sistema.</p>
+            </div>
+
+            <!-- 07 Resultados -->
+            <div class="container-titulo">
+                <div class="proj-kicker"><span class="num">07</span><span class="ln"></span><span class="label">Resultados</span></div>
+                <h2>O que mudou na jornada</h2>
+            </div>
+
+            <div class="container-full proj-step">
+                <p>O resultado mais importante não foi uma tela bonita: foi a experiência conseguir responder às perguntas que antes terminavam no telefone.</p>
+            </div>
+
+            <ol class="fronts">
+                <li class="front"><span class="front__num">01</span><h3 class="front__title">Agendamento dentro do site</h3><p class="front__text">O fluxo de escolha de unidade, data e horário passou a acontecer na própria experiência.</p></li>
+                <li class="front"><span class="front__num">02</span><h3 class="front__title">Preço e unidade antes do contato</h3><p class="front__text">Informação que antes exigia ligação passou a fazer parte da decisão.</p></li>
+                <li class="front"><span class="front__num">03</span><h3 class="front__title">Uma base para escalar</h3><p class="front__text">Style guide, icon set e componentes permitiram novas páginas sem redesenhar o sistema.</p></li>
+            </ol>
+
+            <div class="container-full proj-step">
+                <div class="proj-quote">“O site deixou de ser uma vitrine da Cia e passou a ser o começo do atendimento.”<small>Impacto percebido no projeto</small></div>
+            </div>
+
+            <!-- 08 Aprendizados -->
+            <div class="container-titulo">
+                <div class="proj-kicker"><span class="num">08</span><span class="ln"></span><span class="label">Aprendizados</span></div>
+                <h2>O que eu levo deste projeto</h2>
+            </div>
+
+            <div class="container-full proj-step">
+                <h4>01 — Pesquisa muda a pergunta</h4>
+                <p>Eu comecei querendo organizar especialidades; a pesquisa mostrou que as pessoas chegam pelo sintoma. O problema era orientação, não catálogo.</p>
+
+                <h4>02 — Consistência é experiência</h4>
+                <p>Um botão diferente em cada página não é detalhe visual: é uma nova regra que a pessoa precisa aprender. O design system reduziu esse custo.</p>
+
+                <h4>03 — Conteúdo é interface</h4>
+                <p>Preço, endereço, preparo de exame e telefone são parte do fluxo. Quando a informação certa aparece na hora certa, a interface fica mais simples.</p>
+
+            </div>
+
         </section>
     </main>
 
@@ -156,68 +379,6 @@
         <p>Criado e codificado por mim - Copyright 2022</p>
     </footer>
 
-    <!-- Here start the scripts-->
-
-    <script>
-        const filterBtns = document.querySelectorAll('.btn');
-
-        filterBtns.forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                const category = btn.dataset.filter;
-
-                // Remove a classe 'active' de todos os botões de filtro
-                filterBtns.forEach(function(btn) {
-                    btn.classList.remove('active');
-                });
-
-                // Adiciona a classe 'active' ao botão clicado
-                btn.classList.add('active');
-
-                const items = document.querySelectorAll('.portfolio-item');
-
-                items.forEach(function(item) {
-                    const isCategory = category === 'todos' || item.classList.contains(category);
-
-                    item.classList.toggle('hide', !isCategory);
-                });
-            });
-        });
-    </script><!-- Js code dos botões de categoria de jobs-->
-
-    <script>
-        var prevScrollpos = window.pageYOffset;
-
-        window.onscroll = function() {
-            var currentScrollPos = window.pageYOffset;
-
-            // Verificar se a largura da janela do navegador é maior que 1024px
-            if (window.innerWidth > 1024) {
-                // Ocultar ou exibir a barra de navegação com base no scroll
-                if (prevScrollpos > currentScrollPos) {
-                    document.getElementById("navbar").style.top = "0";
-                } else {
-                    document.getElementById("navbar").style.top = "-100px";
-                }
-            }
-
-            // Mostrar ou ocultar o botão de volta ao topo com base no scroll
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                document.getElementById("botao-topo").style.display = "block";
-            } else {
-                document.getElementById("botao-topo").style.display = "none";
-            }
-
-            prevScrollpos = currentScrollPos;
-        };
-
-        // Levar o usuário de volta ao topo quando o botão for clicado
-        document.getElementById("botao-topo").addEventListener("click", function() {
-            document.body.scrollTop = 0; // Para Safari
-            document.documentElement.scrollTop = 0; // Para Chrome, Firefox, IE e Opera
-        });
-    </script><!-- Mostrar botão UP quando o usuário rolar para baixo -->
-    <!-- When the user scrolls down, hide the navbar. When the user scrolls up, show the navbar -->
-
     <script>
         window.addEventListener('load', function() {
             var progressBar = document.getElementById('progress-loading');
@@ -227,47 +388,82 @@
                 if (progress >= 100) {
                     clearInterval(intervalId);
                     var containerLoading = document.querySelector('.container-loading');
-                    containerLoading.style.display = 'none'; // Oculta a div de carregamento
-                    document.body.style.overflow = 'visible'; // o documento rola (sticky das galerias funciona)
-                    document.dispatchEvent(new Event('app:ready'));
+                    containerLoading.style.display = 'none';
+                    document.body.style.overflow = 'visible';
                 } else {
                     progress += 1;
-                    var width = (progress / 100) * maxWidth;
-                    progressBar.style.width = width + 'px';
+                    progressBar.style.width = ((progress / 100) * maxWidth) + 'px';
                 }
             }, 10);
         });
-    </script><!-- Loading javasacrpt code -->
-    
-    <script>
-                function initReveal() {
-            if (window.__revealInit) return;
-            window.__revealInit = true;
-            if (typeof ScrollReveal === "undefined") {
-                // se a lib não carregar, garante o texto visível
-                document.querySelectorAll(".hero-phrase, .container-full").forEach(function (el) {
-                    el.style.visibility = "visible";
-                });
-                return;
-            }
-            // reset: false -> o texto é revelado uma vez e não some ao rolar de volta
-            window.sr = ScrollReveal({ reset: false });
-            sr.reveal('.hero-phrase', {
-                delay: 0,
-                rotate: { x: 100, y: 10, z: 0 },
-                duration: 1000
-            });
-            sr.reveal('.container-full', {
-                delay: 0,
-                rotate: { x: 0, y: 10, z: 0 },
-                duration: 500
-            });
-        }
-        // o hero só anima depois que o loader sai (senão a animação acontece escondida)
-        document.addEventListener("app:ready", initReveal, { once: true });
-        setTimeout(function () { if (!window.sr) initReveal(); }, 3000);
-    </script><!-- Scroll Reveal -->
+    </script>
 
+    <script>
+        var prevScrollpos = window.pageYOffset;
+        window.onscroll = function() {
+            var currentScrollPos = window.pageYOffset;
+            if (window.innerWidth > 1024) {
+                document.getElementById("navbar").style.top = prevScrollpos > currentScrollPos ? "0" : "-100px";
+            }
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                document.getElementById("botao-topo").style.display = "block";
+            } else {
+                document.getElementById("botao-topo").style.display = "none";
+            }
+            prevScrollpos = currentScrollPos;
+        };
+        document.getElementById("botao-topo").addEventListener("click", function() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        });
+    </script>
+
+    <script>
+        (function () {
+            var slider = document.querySelector(".proto__slider");
+            if (!slider) return;
+            var viewport = slider.querySelector(".proto__viewport");
+            var track = slider.querySelector(".proto__track");
+            var slides = Array.prototype.slice.call(track.children);
+            var dots = Array.prototype.slice.call(slider.querySelectorAll(".proto__dots button"));
+            var prev = slider.querySelector(".proto__arrow--prev");
+            var next = slider.querySelector(".proto__arrow--next");
+            var i = 0;
+            function go(n) {
+                i = (n + slides.length) % slides.length;
+                track.style.transition = "";
+                track.style.transform = "translate3d(-" + (i * 100) + "%,0,0)";
+                dots.forEach(function (d, k) {
+                    d.classList.toggle("is-active", k === i);
+                    d.setAttribute("aria-pressed", k === i ? "true" : "false");
+                });
+            }
+            dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+            if (prev) prev.addEventListener("click", function () { go(i - 1); });
+            if (next) next.addEventListener("click", function () { go(i + 1); });
+            var dragging = false, startX = 0, dx = 0, startIndex = 0;
+            viewport.addEventListener("pointerdown", function (e) {
+                if (e.pointerType === "mouse" && e.button !== 0) return;
+                dragging = true; startX = e.clientX; dx = 0; startIndex = i;
+                track.style.transition = "none"; slider.classList.add("is-dragging");
+                try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            viewport.addEventListener("pointermove", function (e) {
+                if (!dragging) return;
+                dx = e.clientX - startX;
+                track.style.transform = "translate3d(calc(" + (-startIndex * 100) + "% + " + dx + "px),0,0)";
+            });
+            function endDrag() {
+                if (!dragging) return;
+                dragging = false; slider.classList.remove("is-dragging");
+                if (Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1)); else go(i);
+            }
+            viewport.addEventListener("pointerup", endDrag);
+            viewport.addEventListener("pointercancel", endDrag);
+            viewport.addEventListener("lostpointercapture", endDrag);
+            go(0);
+        })();
+    </script>
     <script src="hero-blur.js"></script>
     <script src="menu.js"></script>
     <script src="scroll-inertia.js"></script>
