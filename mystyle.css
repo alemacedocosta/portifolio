@@ -4833,7 +4833,7 @@ main > #Aboutsection:last-child {
 }
 
 /* Header flutuante (desktop): mantém o hide/show atual via top */
-@media (min-width: 1025px) {
+@media (min-width: 0px) {
     #navbar {
         left: 20px;
         right: 20px;

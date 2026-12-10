@@ -403,7 +403,7 @@
         var prevScrollpos = window.pageYOffset;
         window.onscroll = function() {
             var currentScrollPos = window.pageYOffset;
-            if (window.innerWidth > 1024) {
+            if (window.innerWidth >= 768) {
                 document.getElementById("navbar").style.top = prevScrollpos > currentScrollPos ? "0" : "-100px";
             }
             if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {

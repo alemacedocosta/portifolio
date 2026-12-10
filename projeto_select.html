@@ -339,7 +339,7 @@
             var currentScrollPos = window.pageYOffset;
 
             // Check whether the browser window is wider than 1024px
-            if (window.innerWidth > 1024) {
+            if (window.innerWidth >= 768) {
                 // Hide or show the navigation bar based on the scroll direction
                 if (prevScrollpos > currentScrollPos) {
                     document.getElementById("navbar").style.top = "0";

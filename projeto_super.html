@@ -328,7 +328,7 @@
             var currentScrollPos = window.pageYOffset;
 
             // Verificar se a largura da janela do navegador é maior que 1024px
-            if (window.innerWidth > 1024) {
+            if (window.innerWidth >= 768) {
                 // Ocultar ou exibir a barra de navegação com base no scroll
                 if (prevScrollpos > currentScrollPos) {
                     document.getElementById("navbar").style.top = "0";
