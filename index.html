@@ -56,6 +56,7 @@
             <nav>
                 <div id="navbar">
                     <div id="my-logo"></div>
+                    <span class="brand-name"><strong>Alexandre Ribeiro</strong><span>portfólio</span></span>
                     <nav class="menu">
                         <ul>
                             <li onclick="trocarSVGMenu()"><a href="#Herosection">Início</a></li>
@@ -1084,40 +1085,6 @@
                 }
             });
         </script>
-        <script>
-            document.getElementById("my-logo").addEventListener("click", function () {
-                let logo = this;
-                let body = document.body;
-                let maxWidth = window.innerWidth - logo.clientWidth;
-                let maxHeight = window.innerHeight - logo.clientHeight;
-                let steps = 10; // Número de movimentos antes de voltar ao normal
-                let duration = 5000; // Tempo total do efeito (5 segundos)
-                let counter = 0;
-
-                function moveLogo() {
-                    if (counter >= steps) {
-                        // Volta ao local original depois de todos os movimentos
-                        logo.style.transition = "all 1s ease-out";
-                        logo.style.transform = "translate(0, 0) rotate(0deg)";
-                        return;
-                    }
-
-                    // Gera uma posição aleatória na tela
-                    let randomX = Math.floor(Math.random() * maxWidth);
-                    let randomY = Math.floor(Math.random() * maxHeight);
-                    let randomRotation = Math.floor(Math.random() * 360); // Rotação aleatória
-
-                    // Move o logo para a posição aleatória
-                    logo.style.transition = "all 0.5s linear";
-                    logo.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotation}deg)`;
-
-                    counter++;
-                    setTimeout(moveLogo, 400); // Chama a função novamente para continuar o movimento
-                }
-
-                moveLogo();
-            });
-        </script>
         <!-- Timeline: cards empilhando ao rolar -->
         <script>
             (function () {
@@ -1553,5 +1520,6 @@
     </script>
     <script src="menu.js"></script>
     <script src="scroll-inertia.js"></script>
+    <script src="logo-egg.js"></script>
 </body>
 </html>

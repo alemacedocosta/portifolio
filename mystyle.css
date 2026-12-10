@@ -4883,3 +4883,36 @@ main > #Aboutsection:last-child {
         transition: top 0.01s linear;
     }
 }
+
+/* Nome ao lado do logo */
+#my-logo {
+    flex: none;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 10px;
+    margin-right: auto;
+    color: var(--cor-preto);
+    font-family: var(--font-mono);
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.brand-name strong {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.brand-name span {
+    margin-top: 2px;
+    color: var(--cor-cinza-700);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
