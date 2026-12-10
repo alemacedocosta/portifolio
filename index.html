@@ -88,15 +88,22 @@
                     </div>
                 </div>
                 <h1 class="hero-phrase">
-                    <span class="hero-intro">Olá, meu nome é Alexandre. Sou UX/UI designer e adoro criar experiências digitais centradas nas pessoas.</span> <span class="hero-hl">Estou aberto a fazer parte do seu time em São Paulo ou remotamente.</span>
+                    <span class="hero-intro">Olá, meu nome é Alexandre. Sou UX/UI designer e adoro criar experiências digitais centradas nas pessoas.</span>
                 </h1>
                 <div class="hero-actions">
                     <a class="hero-cta" href="#Jobssection">Ver projetos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
                     <a class="hero-cta hero-cta--ghost" href="CV%20Alexandre%20Costa.pdf" target="_blank" rel="noopener">Baixar CV<img class="hero-cta__ico" src="assets/ico_download_preto.svg" alt=""></a>
                 </div>
-                <div>[ Role a página para ver mais ]</div>
+                <a class="hero-seal" href="contato.html" aria-label="Disponível para novos times em São Paulo ou remoto — falar com Alexandre">
+                    <span class="hero-seal__dot" aria-hidden="true"></span>
+                    <span class="hero-seal__text">
+                        <strong>Disponível para novos times</strong>
+                        <small>São Paulo ou remoto</small>
+                    </span>
+                </a>
                 <div class="seta-animada">
+                    <span class="seta-animada__label">[ Role a página para ver mais ]</span>
                     <a href="#Aboutsection"><img src="assets/anima-seta.svg" /></a>
                 </div>
             </div>
@@ -253,7 +260,6 @@
                         <h2><svg class="sec-ico sec-ico--chart" viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 20V10"/><path class="b2" d="M10 20V4"/><path class="b3" d="M16 20v-7"/><path d="M22 20H2"/></svg>Competências</h2>
                     </div>
                     <div class="foto">
-                        <p class="eyes-hint" aria-hidden="true">Passe o mouse sobre mim e me veja pensar</p>
                         <div class="foto-eyes" data-eyes>
                             <img class="foto-eyes__base" src="fx/foto_base.png" alt="Portrait of Alexandre looking up, eyes following the cursor">
                             <img class="foto-eyes__iris" src="fx/iris_l.png" alt="" style="left: 40.94%; top: 21.48%; width: 5.33%;">
@@ -1509,6 +1515,40 @@
             update();
             window.addEventListener("load", update);
             window.setTimeout(update, 1200);
+        })();
+    </script>
+    <script>
+        (function () {
+            var links = Array.prototype.slice.call(document.querySelectorAll('#navbar .menu > ul > li > a[href^="#"]'));
+            if (!links.length) return;
+
+            var items = links.map(function (link) {
+                var section = document.querySelector(link.getAttribute('href'));
+                return section ? { link: link, section: section } : null;
+            }).filter(Boolean);
+
+            function setActive(link) {
+                links.forEach(function (item) {
+                    var active = item === link;
+                    item.classList.toggle('is-active', active);
+                    if (active) item.setAttribute('aria-current', 'location');
+                    else item.removeAttribute('aria-current');
+                });
+            }
+
+            function update() {
+                if (!items.length) return;
+                var line = window.scrollY + 150;
+                var current = items[0];
+                items.forEach(function (item) {
+                    if (item.section.getBoundingClientRect().top + window.scrollY <= line) current = item;
+                });
+                setActive(current.link);
+            }
+
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
         })();
     </script>
     <script src="menu.js"></script>
