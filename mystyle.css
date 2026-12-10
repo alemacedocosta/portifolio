@@ -2138,16 +2138,17 @@ footer {
 .foto-eyes {
     position: relative;
     display: inline-block;
+    width: 100%;
     max-width: 100%;
     line-height: 0;
 }
 
 .foto-eyes__base {
     display: block;
-    width: auto;
+    width: 100%;
     height: auto;
     max-width: 100%;
-    max-height: 400px;
+    max-height: none;
 }
 
 .foto-eyes__iris {
@@ -4914,5 +4915,81 @@ main > #Aboutsection:last-child {
     color: var(--cor-cinza-700);
     font-size: 8.5px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+/* A base nova é panorâmica: ocupa a largura e mantém a proporção original */
+.foto .foto-eyes__base {
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+
+/* Máscara da esclera: a íris não sai da parte branca do olho */
+.eye-mask {
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    clip-path: ellipse(50% 50% at 50% 50%);
+    -webkit-clip-path: ellipse(50% 50% at 50% 50%);
+}
+
+.eye-mask--left {
+    left: 42.03%;
+    top: 20.12%;
+    width: 7.23%;
+    height: 7.10%;
+}
+
+.eye-mask--right {
+    left: 55.94%;
+    top: 18.64%;
+    width: 6.62%;
+    height: 7.10%;
+}
+
+.eye-mask .foto-eyes__iris {
+    inset: 0;
+    margin: auto;
+    width: 44%;
+    height: auto;
+}
+
+/* Selo "Em breve" fixo nos thumbs indisponíveis (mobile) */
+.soon-badge {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .soon-badge {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 86px;
+        height: 86px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background-color: var(--cor-apoio01);
+        color: var(--cor-branco);
+        font-family: var(--font-padrao);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0;
+        line-height: 1;
+        text-transform: none;
+        pointer-events: none;
+    }
+
+    .soon-badge i {
+        display: none;
+    }
+
+    .portfolio-item.is-soon {
+        cursor: default;
+    }
 }

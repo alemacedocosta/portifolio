@@ -12,7 +12,7 @@
         
         <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
         <title>Alexandre Macedo Costa — Designer UX</title>
-        <link rel="stylesheet" href="mystyle.css" />
+        <link rel="stylesheet" href="mystyle.css?v=20261210j" />
         <script src="https://unpkg.com/scrollreveal"></script>
         <link rel="icon" type="image/svg+xml" href="favicon.svg">
     </head>
@@ -56,7 +56,7 @@
             <nav>
                 <div id="navbar">
                     <div id="my-logo"></div>
-                    <span class="brand-name"><strong>Alexandre Ribeiro</strong><span>portfólio</span></span>
+                    <span class="brand-name"><strong>Alexandre Ribeiro</strong><span>UX/UI &amp; Product designer</span></span>
                     <nav class="menu">
                         <ul>
                             <li onclick="trocarSVGMenu()"><a href="#Herosection">Início</a></li>
@@ -135,7 +135,7 @@
                     <div class="container-titulo">
                         <h2><svg class="sec-ico sec-ico--book" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path class="pg" d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Breve histórico</h2>
                         <div class="container-full">
-                            <p>Nos últimos 20 anos como designer, me tornei especialista em editorial digital para tablets. Depois conheci o design thinking, que mudou a forma como eu enxergava e fazia design. Fui designer de marca em uma grande empresa e, por fim, me tornei designer de UX ao ajudar a Secretaria de Educação de São Paulo, a Dock Means of Payments e o BV a criar experiências incríveis. <mark class="grifo">Hoje, a IA faz parte do meu trabalho diário: me ajuda a explorar ideias mais rápido e a construir produtos melhores.</mark>
+                            <p>Nos últimos 20 anos como designer, me tornei especialista em editorial digital para tablets. Depois conheci o design thinking, que mudou a forma como eu enxergava e fazia design. Fui designer de marca em uma grande empresa e, por fim, me tornei UX/UI &amp; Product designer ao ajudar a Secretaria de Educação de São Paulo, a Dock Meios de Pagamentos e o Banco BV a criar experiências incríveis. <mark class="grifo">Hoje, a IA faz parte do meu trabalho diário: me ajuda a explorar ideias mais rápido e a construir produtos melhores.</mark>
                             </p>
                             <div class="sectors">
                                 <hr class="sectors__rule">
@@ -262,9 +262,13 @@
                     </div>
                     <div class="foto">
                         <div class="foto-eyes" data-eyes>
-                            <img class="foto-eyes__base" src="fx/foto_base.png" alt="Portrait of Alexandre looking up, eyes following the cursor">
-                            <img class="foto-eyes__iris" src="fx/iris_l.png" alt="" style="left: 40.94%; top: 21.48%; width: 5.33%;">
-                            <img class="foto-eyes__iris" src="fx/iris_r.png" alt="" style="left: 65.46%; top: 20.00%; width: 4.69%;">
+                            <img class="foto-eyes__base" src="fx/foto_base_cor_veias.png" alt="Retrato de Alexandre olhando para cima, com os olhos acompanhando o cursor">
+                            <span class="eye-mask eye-mask--left">
+                                <img class="foto-eyes__iris" src="fx/iris_l_castanho_52.png" alt="">
+                            </span>
+                            <span class="eye-mask eye-mask--right">
+                                <img class="foto-eyes__iris" src="fx/iris_r_castanho_48.png" alt="">
+                            </span>
                         </div>
                     </div>
                     <!-- First Accordion Panel -->
@@ -401,7 +405,7 @@
                     <div class="container-titulo">
                         <h2><svg class="sec-ico sec-ico--hourglass" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12M6 22h12"/><g class="flip"><path d="M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/></g></svg>Linha do tempo</h2>
                         <div class="container-full">
-                            <p>Aqui eu falo um pouco de cada período da minha trajetória como designer, desde o começo, quando eu trabalhava mais como designer gráfico, até o momento atual, depois da transição para o design de produto. De forma resumida, vou compartilhar cada fase e, dentro de cada fase, as atividades que realizei.</p>
+                            <p>Conheça resumidamente cada período da minha trajetória como designer, desde o início, quando o editorial digital foi a porta de entrada para o mundo digital de cliques e experiência, até o momento atual, pós transição para o design de produto. E se for o caso, não hesite em me chamar para uma conversa!</p>
                         </div>
                         <div class="stack-progress" aria-hidden="true"><span></span></div>
                         <div class="timeline-scale" aria-hidden="true"></div>
@@ -653,6 +657,7 @@
                     </div>
                     <div class="portfolio-item web is-soon">
                         <img src="assets/thumb_site_bv.jpg" class="thumbnail-img" />
+                        <span class="soon-badge"><i aria-hidden="true"></i>Em breve</span>
                         <div class="caption">
                             <h3>Site Open banking BV Bank</h3>
                         </div>
@@ -691,6 +696,7 @@
                     </div>
                     <div class="portfolio-item web is-soon">
                         <img src="assets/projetos/sgp/img_thumb_sgp_secretariasp.png" class="thumbnail-img" />
+                        <span class="soon-badge"><i aria-hidden="true"></i>Em breve</span>
                         <div class="caption">
                             <h3>Sistema de gestão pedagógica (SGP)</h3>
                         </div>
@@ -1280,10 +1286,10 @@
                 var wrap = document.querySelector("[data-eyes]");
                 if (!wrap) return;
                 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                var IMG_W = 938;            // largura original da foto, em px
-                var MAX = 9;                // quanto a íris se desloca, em px da foto original
+                var IMG_W = 1632;           // largura original da foto, em px
+                var MAX = 8;                // quanto a íris se desloca, em px da foto original
                 var RANGE = 170;            // distância do cursor que dá o deslocamento máximo
-                var eyes = [{ x: 408.75, y: 156.25 }, { x: 636, y: 143.75 }];
+                var eyes = [{ x: 745, y: 159.5 }, { x: 967.5, y: 149.5 }];
                 var irises = Array.prototype.slice.call(wrap.querySelectorAll(".foto-eyes__iris"));
                 var look = null;
                 var cur = irises.map(function () { return { x: 0, y: 0 }; });
