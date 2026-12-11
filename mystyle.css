@@ -4835,10 +4835,11 @@ main > #Aboutsection:last-child {
 /* Header flutuante (desktop): mantém o hide/show atual via top */
 @media (min-width: 0px) {
     #navbar {
-        left: 20px;
-        right: 20px;
-        width: auto;
-        margin: 16px 0 0;
+        left: 0;
+        right: 0;
+        width: calc(100% - 40px);
+        margin: 16px auto 0;
+        box-sizing: border-box;
         padding: 0 10px;
         border: 1px solid rgba(0, 0, 0, 0.05);
         border-radius: var(--raio-22);
@@ -4998,4 +4999,12 @@ main > #Aboutsection:last-child {
 /* Foto de competências: troca de estado conforme o mouse */
 .foto-gaze__img {
     cursor: crosshair;
+}
+
+/* Alinha o header ao mesmo limite de largura do conteúdo */
+@media (min-width: 801px) {
+    #navbar {
+        width: min(calc(100% - 100px), var(--content-max));
+        max-width: none;
+    }
 }
