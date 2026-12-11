@@ -261,14 +261,8 @@
                         <h2><svg class="sec-ico sec-ico--chart" viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 20V10"/><path class="b2" d="M10 20V4"/><path class="b3" d="M16 20v-7"/><path d="M22 20H2"/></svg>Competências</h2>
                     </div>
                     <div class="foto">
-                        <div class="foto-eyes" data-eyes>
-                            <img class="foto-eyes__base" src="fx/foto_base_cor_veias.png" alt="Retrato de Alexandre olhando para cima, com os olhos acompanhando o cursor">
-                            <span class="eye-mask eye-mask--left">
-                                <img class="foto-eyes__iris" src="fx/iris_l_castanho_52.png" alt="">
-                            </span>
-                            <span class="eye-mask eye-mask--right">
-                                <img class="foto-eyes__iris" src="fx/iris_r_castanho_48.png" alt="">
-                            </span>
+                        <div class="foto-eyes" data-gaze>
+                            <img class="foto-eyes__base foto-gaze__img" src="fx/gaze/centro.jpg" alt="Retrato de Alexandre com os olhos acompanhando a posição do mouse">
                         </div>
                     </div>
                     <!-- First Accordion Panel -->
@@ -1280,48 +1274,61 @@
                 update();
             })();
         </script>
-        <!-- Foto da seção Skills: os olhos acompanham o cursor -->
+        <!-- Foto da seção Skills: troca a imagem conforme a posição do mouse -->
         <script>
             (function () {
-                var wrap = document.querySelector("[data-eyes]");
+                var wrap = document.querySelector("[data-gaze]");
                 if (!wrap) return;
-                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                var IMG_W = 1632;           // largura original da foto, em px
-                var MAX = 8;                // quanto a íris se desloca, em px da foto original
-                var RANGE = 170;            // distância do cursor que dá o deslocamento máximo
-                var eyes = [{ x: 745, y: 159.5 }, { x: 967.5, y: 149.5 }];
-                var irises = Array.prototype.slice.call(wrap.querySelectorAll(".foto-eyes__iris"));
-                var look = null;
-                var cur = irises.map(function () { return { x: 0, y: 0 }; });
-                // O cursor é detectado em toda a área da seção (não só na imagem)
-                var area = wrap.closest("#Aboutsection") || wrap;
-                area.addEventListener("pointermove", function (e) {
-                    var r = wrap.getBoundingClientRect();
-                    look = { x: e.clientX - r.left, y: e.clientY - r.top };
+                var img = wrap.querySelector(".foto-gaze__img");
+                if (!img) return;
+
+                var dir = "fx/gaze/";
+                var anchors = [
+                    ["centro", 0.5, 0.5],
+                    ["cima-centro", 0.5, 0.12],
+                    ["cima-esquerda", 0.12, 0.12],
+                    ["cima-direita", 0.88, 0.12],
+                    ["baixo-centro", 0.5, 0.88],
+                    ["baixo-esquerda", 0.12, 0.88],
+                    ["baixo-direita", 0.88, 0.88]
+                ];
+                var current = "centro";
+
+                // pré-carrega os estados para a troca ser imediata
+                anchors.forEach(function (item) {
+                    var preload = new Image();
+                    preload.src = dir + item[0] + ".jpg";
                 });
-                area.addEventListener("pointerleave", function () { look = null; });
-                function frame() {
-                    var r = wrap.getBoundingClientRect();
-                    var s = r.width / IMG_W;
-                    irises.forEach(function (el, i) {
-                        var tx = 0, ty = 0;
-                        if (look) {
-                            var ex = eyes[i].x * s, ey = eyes[i].y * s;
-                            var vx = look.x - ex, vy = look.y - ey;
-                            var d = Math.hypot(vx, vy) || 1;
-                            var k = Math.min(d / (RANGE * s), 1);
-                            tx = (vx / d) * MAX * s * k;
-                            ty = (vy / d) * MAX * s * k;
-                            // Mais curso para a esquerda, menos para a direita (equilibra a percepção)
-                            tx = tx < 0 ? tx * 1.7 : tx * 0.8;
-                        }
-                        cur[i].x += (tx - cur[i].x) * 0.18;
-                        cur[i].y += (ty - cur[i].y) * 0.18;
-                        el.style.transform = "translate(" + cur[i].x.toFixed(2) + "px," + cur[i].y.toFixed(2) + "px)";
-                    });
-                    requestAnimationFrame(frame);
+
+                function setState(name) {
+                    if (name === current) return;
+                    current = name;
+                    img.src = dir + name + ".jpg";
                 }
-                requestAnimationFrame(frame);
+
+                function update(event) {
+                    var rect = wrap.getBoundingClientRect();
+                    // Espelha o eixo X: o olhar acompanha o cursor, sem inverter os lados
+                    var x = 1 - ((event.clientX - rect.left) / rect.width);
+                    var y = (event.clientY - rect.top) / rect.height;
+                    var best = "centro";
+                    var bestDistance = Infinity;
+
+                    anchors.forEach(function (item) {
+                        var dx = x - item[1];
+                        var dy = y - item[2];
+                        var distance = dx * dx + dy * dy;
+                        if (distance < bestDistance) {
+                            bestDistance = distance;
+                            best = item[0];
+                        }
+                    });
+
+                    setState(best);
+                }
+
+                wrap.addEventListener("pointermove", update, { passive: true });
+                wrap.addEventListener("pointerleave", function () { setState("centro"); });
             })();
         </script>
         <!-- Nota da Time capsule: texto digitado letra por letra ao aparecer -->
