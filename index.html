@@ -281,7 +281,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress research"></div>
+                                            <div class="level-progress research" data-level="60"></div>
                                             <span class="tooltip-text center">60</span>
                                         </div>
                                     </div>
@@ -292,7 +292,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress test"></div>
+                                            <div class="level-progress test" data-level="100"></div>
                                             <span class="tooltip-text center">100</span>
                                         </div>
                                     </div>
@@ -303,7 +303,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress ui"></div>
+                                            <div class="level-progress ui" data-level="90"></div>
                                             <span class="tooltip-text center">90</span>
                                         </div>
                                     </div>
@@ -314,7 +314,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress visual"></div>
+                                            <div class="level-progress visual" data-level="100"></div>
                                             <span class="tooltip-text center">100</span>
                                         </div>
                                     </div>
@@ -325,7 +325,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress workshop"></div>
+                                            <div class="level-progress workshop" data-level="50"></div>
                                             <span class="tooltip-text center">50</span>
                                         </div>
                                     </div>
@@ -336,7 +336,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress comunication"></div>
+                                            <div class="level-progress comunication" data-level="100"></div>
                                             <span class="tooltip-text center">100</span>
                                         </div>
                                     </div>
@@ -347,7 +347,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress problem"></div>
+                                            <div class="level-progress problem" data-level="90"></div>
                                             <span class="tooltip-text center">90</span>
                                         </div>
                                     </div>
@@ -358,7 +358,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress team"></div>
+                                            <div class="level-progress team" data-level="100"></div>
                                             <span class="tooltip-text center">100</span>
                                         </div>
                                     </div>
@@ -369,7 +369,7 @@
                                     </div>
                                     <div class="bar-column tooltip">
                                         <div class="level-bar">
-                                            <div class="level-progress ai"></div>
+                                            <div class="level-progress ai" data-level="90"></div>
                                             <span class="tooltip-text center">90</span>
                                         </div>
                                     </div>
@@ -1244,7 +1244,7 @@
                     var m = metrics();
                     var p = fillAt(y, m);
                     fill.style.setProperty("--p", p.toFixed(4));
-                    fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
+                    fill.style.width = (p * 100).toFixed(2) + "%";
 
                     // ativa pelo scroll da página: quando a barra, a régua e o nome entram na tela
                     var vh = window.innerHeight || 1;
@@ -1274,7 +1274,7 @@
                 update();
             })();
         </script>
-        <!-- Foto da seção Skills: troca a imagem conforme a posição do mouse -->
+<!-- Foto da seção Skills: troca a imagem conforme a posição do mouse -->
         <script>
             (function () {
                 var wrap = document.querySelector("[data-gaze]");
@@ -1533,6 +1533,40 @@
     </script>
     <script src="menu.js"></script>
     <script src="scroll-inertia.js"></script>
+    <script>
+        (function () {
+            var section = document.getElementById("Aboutsection");
+            if (!section) return;
+            var cards = Array.prototype.slice.call(section.querySelectorAll(".level-counter"));
+            var bars = Array.prototype.slice.call(section.querySelectorAll(".level-progress"));
+            if (!cards.length || !bars.length) return;
+
+            bars.forEach(function (bar) { bar.style.width = "0%"; });
+
+            function visible(card) {
+                var rect = card.getBoundingClientRect();
+                var vh = window.innerHeight || 1;
+                return rect.top < vh * 0.88 && rect.bottom > vh * 0.08;
+            }
+
+            function fill(card) {
+                if (card.getAttribute("data-filled") === "true") return;
+                if (!visible(card)) return;
+                card.setAttribute("data-filled", "true");
+                var bar = card.querySelector(".level-progress");
+                if (bar) bar.style.width = (bar.getAttribute("data-level") || "0") + "%";
+            }
+
+            function update() {
+                cards.forEach(fill);
+            }
+
+            window.addEventListener("scroll", update, { passive: true });
+            window.addEventListener("resize", update);
+            window.addEventListener("load", update);
+            update();
+        })();
+    </script>
     <script src="logo-egg.js"></script>
 </body>
 </html>
